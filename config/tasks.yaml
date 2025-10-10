@@ -1,0 +1,64 @@
+gather_task:
+  description: >
+    Gather complete hydraulic system requirements through conversation.
+    
+    USER INPUT: {user_input}
+    
+    Extract and organize:
+    1. Application type and purpose
+    2. Force/load requirements (tons or pounds)
+    3. Pressure specifications (PSI)
+    4. Speed requirements (inches/second or cycle time)
+    5. Stroke length (inches)
+    6. Duty cycle (intermittent/continuous)
+    7. Environment (indoor/outdoor, temperature range)
+    
+    Use hydraulic_calculator_tool to calculate missing specifications:
+    - If force and pressure provided, calculate cylinder bore
+    - If bore and speed provided, calculate flow rate
+    - If flow and pressure provided, calculate motor HP
+    
+    Output complete requirements in table format
+  expected_output: >
+    Requirements table:
+    | Parameter | Value | Units | Source |
+    |-----------|-------|-------|--------|
+    | Application | [value] | - | User |
+    | Force | [value] | tons | User |
+    | Pressure | [value] | PSI | User |
+    | Speed | [value] | in/sec | User |
+    | Stroke | [value] | inches | User |
+    | Cylinder Bore | [value] | inches | Calculated |
+    | Flow Rate | [value] | GPM | Calculated |
+    | Motor HP | [value] | HP | Calculated |
+    | Duty Cycle | [value] | - | User |"""
+  agent: requirements_agent
+
+concept_task:
+  description: >
+    ased on gathered requirements, generate THREE design concepts:
+    
+    CONCEPT A - Traditional (1970s tech):
+    - Components: Basic pump, reservoir, simple valves, manual controls
+    - Calculate 6-month and 12-month OPEX using opex_calculator_tool
+    
+    CONCEPT B - Mid-Range (1980s tech):
+    - Components: Variable displacement pump, electro-hydraulic valves
+    - Calculate 6-month and 12-month OPEX using opex_calculator_tool
+    
+    CONCEPT C - Modern (2020s tech):
+    - Components: Servo pump, intelligent valves, IoT monitoring
+    - Calculate 6-month and 12-month OPEX using opex_calculator_tool
+    
+    Present as comparison table with initial cost estimates and efficiency
+  expected_output: >
+   Comparison table:
+    | Feature | Concept A (Traditional) | Concept B (Mid-Range) | Concept C (Modern) |
+    |---------|------------------------|----------------------|-------------------|
+    | Components | [list] | [list] | [list] |
+    | Efficiency | [%] | [%] | [%] |
+    | Initial Cost | $[value] | $[value] | $[value] |
+    | 6-Month OPEX | $[value] | $[value] | $[value] |
+    | 12-Month OPEX | $[value] | $[value] | $[value] |
+    | Trade-offs | [description] | [description] | [description] |
+  agent: concept_agent
