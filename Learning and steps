@@ -1,0 +1,82 @@
+Location on envo great folder
+
+PS C:\Users\cloud\OneDrive\Documents\Agent_B> .\.venv\Scripts\activate
+
+python -m venv myenv
+myenv\Scripts\activate
+
+>creating new crew
+(agent-b) PS C:\Users\cloud\OneDrive\Documents\Agent_B> crewai create crew hyd001
+
+
+> Install crew  where all libs
+(agent-b) PS C:\Users\cloud\OneDrive\Documents\Agent_B> cd latest_ai_development
+
+(agent-b) PS C:\Users\cloud\OneDrive\Documents\Agent_B\latest_ai_development> crewai install
+
+--> output
+warning: `VIRTUAL_ENV=C:\Users\cloud\OneDrive\Documents\Agent_B\.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+Resolved 201 packages in 43ms
+Audited 191 packages in 712ms
+
+(agent-b) PS C:\Users\cloud\OneDrive\Documents\Agent_B\latest_ai_development> cd ..\hyd001
+
+(agent-b) PS C:\Users\cloud\OneDrive\Documents\Agent_B\hyd001> crewai install
+
+(agent-b) PS C:\Users\cloud\OneDrive\Documents\Agent_B\hyd001>
+
+uv tool install panel
+
+> install all missing lib
+ -- uv add  crewai crewai-tools panel langchain-openai python-dotenv
+ 
+> change in main.py for new crew name 
+ 
+# Always work from project root
+cd C:\Users\cloud\OneDrive\Documents\Agent_B\hyd001
+
+# For standard crew execution
+(agent-b) PS> crewai run
+
+# For Panel chat interface
+(agent-b) PS> panel serve src/hyd001/main.py
+
+# For testing
+(agent-b) PS> crewai test
+
+all names are changes in crew and  main files 
+
+> Adding this block in main file 
+
+import sys
+from pathlib import Path
+
+# Add src directory to Python path
+src_dir = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(src_dir)
+
+
+>>> Run the main.py 
+(agent-b) PS C:\Users\cloud\OneDrive\Documents\Agent_B\hyd001> panel serve src/hyd001/main.py
+
+locations for testing working files
+C:\Users\cloud\OneDrive\Documents\Agent_B\testing\hyd001
+
+> using deepseek as LLM 
+llm = ChatOpenAI(
+
+    api_key=os.getenv("DEEPSEEK_API_KEY"),
+    base_url="https://api.deepseek.com/v1",
+    model="deepseek-reasoner",
+    #model="gpt-4o-mini", # call model by provider/model_name
+    temperature=0.3,
+    max_tokens=150,
+    top_p=0.9,
+    frequency_penalty=0.1,
+    presence_penalty=0.1,
+    stop=["END"],
+    seed=42
+)
+agents
+requirements
+concept
